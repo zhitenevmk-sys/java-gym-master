@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 public class TimetableTest {
 
     @Test
-     void testGetTrainingSessionsForDaySingleSession() {
+    void testGetTrainingSessionsForDaySingleSession() {
         Timetable timetable = new Timetable();
 
         Group group = new Group("Акробатика для детей", Age.CHILD, 60);

@@ -64,7 +64,7 @@ public class Timetable {
             for (List<Map.Entry<Group, Coach>> training : trainings.values()) {
                 for (Map.Entry<Group, Coach> t : training) {
                     Coach coach = t.getValue();
-                    counterOfCoach.put(coach, counterOfCoach.getOrDefault(coach, 0)+1);
+                    counterOfCoach.put(coach, counterOfCoach.getOrDefault(coach, 0) + 1);
                 }
             }
         }
