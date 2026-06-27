@@ -14,6 +14,11 @@ public class Group {
         this.duration = duration;
     }
 
+    @Override
+    public String toString() {
+        return title + " (Возраст " + age + ", Продолжительность занятия " + duration + " мин.)";
+    }
+
     public String getTitle() {
         return title;
     }

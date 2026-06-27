@@ -15,6 +15,17 @@ public class TimeOfDay implements Comparable<TimeOfDay> {
     }
 
     @Override
+    public String toString() {
+        if (minutes == 0) {
+            return hours + ":" + minutes + minutes;
+        } else if (minutes < 10) {
+            return hours + ":" + "0" + minutes;
+        } else {
+            return hours + ":" + minutes;
+        }
+    }
+
+    @Override
     public int compareTo(TimeOfDay o) {
         if (hours != o.hours) return hours - o.hours;
         return minutes - o.minutes;
