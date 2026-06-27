@@ -11,45 +11,43 @@ import java.util.Collections;
 public class Timetable {
 
     //private Map<DayOfWeek, Map<TimeOfDay, Map.Entry<Group, Coach>>> timetable = new HashMap<>();
-    private Map<DayOfWeek, TreeMap<TimeOfDay, List<Map.Entry<Group, Coach>>>> timetable = new HashMap<>();
+    private Map<DayOfWeek, TreeMap<TimeOfDay, List<TrainingSession>>> timetable = new HashMap<>();
 
 
-    public void addNewTrainingSession(TrainingSession trainingSession) {
+        public void addNewTrainingSession(TrainingSession trainingSession) {
         DayOfWeek day = trainingSession.getDayOfWeek();
         TimeOfDay time = trainingSession.getTimeOfDay();
-        Group group = trainingSession.getGroup();
-        Coach coach = trainingSession.getCoach();
 
         // проверка, существует ли ключ day, после - создает новую мапу или добавляет инфу в старую
-        TreeMap<TimeOfDay, List<Map.Entry<Group, Coach>>> daytable =
+        TreeMap<TimeOfDay, List<TrainingSession>> daytable =
                 timetable.computeIfAbsent(day, d -> new TreeMap<>());
 
         // проверка, существует ли ключ time, после - создает новый список или добавляет инфу в старый
-        List<Map.Entry<Group, Coach>> training =
+        List<TrainingSession> training =
                 daytable.computeIfAbsent(time, d -> new ArrayList<>());
 
-        training.add(Map.entry(group, coach));
+        training.add(trainingSession);
 
     }
 
-    public TreeMap<TimeOfDay, List<Map.Entry<Group, Coach>>> getTrainingSessionsForDay(DayOfWeek dayOfWeek) {
+    public TreeMap<TimeOfDay, List<TrainingSession>> getTrainingSessionsForDay(DayOfWeek dayOfWeek) {
 
-        TreeMap<TimeOfDay, List<Map.Entry<Group, Coach>>> training = timetable.get(dayOfWeek);
+        TreeMap<TimeOfDay, List<TrainingSession>> training = timetable.get(dayOfWeek);
         if (training == null) {
             return new TreeMap<>();
         }
         return training;
     }
 
-    public List<Map.Entry<Group, Coach>> getTrainingSessionsForDayAndTime(DayOfWeek dayOfWeek, TimeOfDay timeOfDay) {
+    public List<TrainingSession> getTrainingSessionsForDayAndTime(DayOfWeek dayOfWeek, TimeOfDay timeOfDay) {
 
-        TreeMap<TimeOfDay, List<Map.Entry<Group, Coach>>> trainings = timetable.get(dayOfWeek);
+        TreeMap<TimeOfDay, List<TrainingSession>> trainings = timetable.get(dayOfWeek);
 
         if (trainings == null) {
             return new ArrayList<>();
         }
 
-        List<Map.Entry<Group, Coach>> training = trainings.get(timeOfDay);
+        List<TrainingSession> training = trainings.get(timeOfDay);
 
         if (training == null) {
             return new ArrayList<>();
@@ -60,10 +58,10 @@ public class Timetable {
     public List<CounterOfTrainings> getCountByCoaches() {
         Map<Coach, Integer> counterOfCoach = new HashMap<>();
 
-        for (TreeMap<TimeOfDay, List<Map.Entry<Group, Coach>>> trainings : timetable.values()) {
-            for (List<Map.Entry<Group, Coach>> training : trainings.values()) {
-                for (Map.Entry<Group, Coach> t : training) {
-                    Coach coach = t.getValue();
+        for (TreeMap<TimeOfDay, List<TrainingSession>> trainings : timetable.values()) {
+            for (List<TrainingSession> training : trainings.values()) {
+                for (TrainingSession t : training) {
+                    Coach coach = t.getCoach();
                     counterOfCoach.put(coach, counterOfCoach.getOrDefault(coach, 0) + 1);
                 }
             }

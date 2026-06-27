@@ -18,7 +18,7 @@ public class CounterOfTrainings implements Comparable<CounterOfTrainings> {
         return coach;
     }
 
-    public Integer getCounter() {
+    public int getCounter() {
         return counter;
     }
 }
